@@ -1,0 +1,9 @@
+<ID, id>
+<ID, id>
+<OP_MUL, *>
+<LPAREN, (>
+<ID, id>
+<OP_ADD, +>
+<ID, id>
+<RPAREN, )>
+<EOF, $>
