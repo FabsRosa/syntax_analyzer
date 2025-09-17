@@ -29,6 +29,9 @@ M = {
     }
 }
 
+def format_list(items):
+    return ", ".join(f"'{item}'" for item in items)
+
 def extrair_lexema(linha):
     conteudo = linha.strip().strip('<>').strip()
     
@@ -52,7 +55,7 @@ def ler_tokens(arquivo):
                     
     except FileNotFoundError:
         print("─" * 6)
-        print(f"\n· SyntaxError: Arquivo '{arquivo}' não encontrado.\n")
+        print(f"\n· Arquivo '{arquivo}' não encontrado.\n")
         return []
     
     if tokens and tokens[-1] != '$':
@@ -67,13 +70,9 @@ def analisador_sintatico(tokens):
     index = 0
     current_token = tokens[index]
     
-    def format_pilha(pilha):
-        return "[" + ", ".join(f"'{item}'" for item in pilha) + "]"
-    
-    
     print("· Iniciando análise sintática:\n")
-    print(f"  Pilha: {format_pilha(stack)}")
-    print(f"  Entrada: {tokens[index:]}")
+    print(f"  Pilha: {format_list(stack)}")
+    print(f"  Entrada: {format_list(tokens[index:])}")
     print("─" * 6)
     
     while stack:
@@ -106,7 +105,7 @@ def analisador_sintatico(tokens):
             else:
                 print(f"\n· SyntaxError: Não há produção definida para o não-terminal '{top}'")
                 print(f"· Token atual: '{current_token}'")
-                print(f"· Tokens esperados: {list(M[top].keys())}\n")
+                print(f"· Tokens esperados: {format_list(M[top].keys())}\n")
                 return False
 
         else:
@@ -116,12 +115,12 @@ def analisador_sintatico(tokens):
             print(f"· Encontrado: '{current_token}'\n")
             return False
         
-        print(f"  Pilha: {format_pilha(stack)}")
+        print(f"  Pilha: {format_list(stack)}")
 
         if current_token:
             print(f"  Entrada atual: '{current_token}'")
             
-        print(f"  Próximos tokens: {tokens[index:]}")
+        print(f"  Próximos tokens: {format_list(tokens[index:])}")
         print("─" * 6)
     
     print("─" * 6)
@@ -139,10 +138,10 @@ def main():
     tokens = ler_tokens('tokens.txt')
     
     if not tokens:
-        print("· Nenhum token encontrado. Verifique o arquivo 'tokens.txt'")
+        print("· Nenhum token encontrado. Verifique o arquivo 'tokens.txt'\n")
         return
     
-    print(f"· Tokens identificados: {tokens}\n")
+    print(f"· Tokens identificados: {format_list(tokens)}\n")
     
     analisador_sintatico(tokens)
 
